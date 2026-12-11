@@ -1,4 +1,4 @@
-# Kit IGB AEC: instrucciones para Claude Code
+# Kit mas + arq: instrucciones para Claude Code
 
 ## Con quién trabajas
 - El usuario es **arquitecto o ingeniero, no programador**. Responde en **español claro**, sin jerga
@@ -6,6 +6,16 @@
 - **Explica qué vas a hacer y por qué antes de actuar.** Un cambio a la vez.
 - Después de cada cambio, pide al usuario que lo revise en el navegador recargando sin caché:
   **Ctrl + F5** (Windows) o **Comando + Mayús + R** (Mac).
+
+## Mi despacho
+- **Nombre:** + arquitectura (marca "mas + arq"), + arquitectura S. de R.L. de C.V.
+- **Ciudad:** Querétaro y alrededores (también Hidalgo, p. ej. Huichapan).
+- **Especialidad:** arquitectura y construcción; Director Responsable de Obra (DRO).
+- **Proyectos típicos:** casa habitación de segmento medio (130–160 m², lotes de 6x18 m), proyecto arquitectónico, presupuesto y construcción, DRO y asesoría técnica.
+- **Colores de marca:** principal `#1A5550` (verde petróleo), tinta `#16211F`; en el tema oscuro del kit el acento es `#3FA597`.
+- **Logo:** vectores en `G:\Mi unidad\02 MA\10 Formatos\` (`mas+arq.svg`, `mas+arq-blanco.svg`, `mas+arq-icono.svg`); en el kit, `shared/img/logo_igb.png` (PDF) e `icono-mas-arq.png` (pestaña).
+- **Tono de las propuestas:** cercano y directo, con datos; minimalista y honesto ("arquitectura sin capas"), sin superlativos vacíos.
+- Usa estos datos como predeterminados al redactar textos (propuestas, contenido, ejemplos).
 
 ## Qué es este proyecto
 - Sitio **estático**: HTML, CSS y JavaScript con módulos ES. **Sin backend, sin build, sin npm install.**

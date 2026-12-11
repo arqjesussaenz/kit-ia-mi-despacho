@@ -9,7 +9,7 @@ const GAP = 60;          // between levels
 
 const FILL = { // blueprint tints on navy
   estancia: '#16305f', comedor: '#16305f', cocina: '#132c58', recamara: '#142e5c', bano: '#112a52',
-  cochera: '#0f2148', patio: '#103329', jardin: '#113a2a', circulacion: '#0e2047', escalera: '#13284f',
+  cochera: '#0f2148', patio: '#103329', jardin: '#113a2a', circulacion: '#0e2047', escalera: '#1C3A35',
   servicio: '#0f2148', estudio: '#152d59', local: '#16305f', otro: '#12264f',
 };
 const OPEN = new Set(['patio', 'jardin']);
@@ -194,22 +194,22 @@ export function dibujarPlano(plano0) {
   v.plano.niveles.forEach((nv, i) => { body += nivelSVG(nv, F, D, i * (panelW + GAP) + M.left, M.top, v.areas[i], i === 0); });
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="${esc(v.plano.titulo || 'Planta arquitectónica')}">
 <style>
-.street{fill:#081430}.street-t{font-size:11px;letter-spacing:.3em;fill:#9fb2d4;font-weight:700;font-family:'Space Mono',Menlo,monospace}
-.lot{fill:#0b1a3d;stroke:rgba(230,193,105,.55);stroke-width:1.2;stroke-dasharray:8 5}
+.street{fill:#0A1816}.street-t{font-size:11px;letter-spacing:.3em;fill:#A7BDB8;font-weight:700;font-family:'Space Mono',Menlo,monospace}
+.lot{fill:#0E1D1B;stroke:rgba(63,165,151,.55);stroke-width:1.2;stroke-dasharray:8 5}
 .room{stroke:none}.room.open{stroke:#4fd08a;stroke-width:1;stroke-dasharray:4 3}
-.wall{fill:none;stroke:#eef2f8;stroke-width:${WALL};stroke-linejoin:miter}
-.step{stroke:#9fb2d4;stroke-width:1}
-.gap{stroke:#0b1a3d;stroke-width:${WALL + 2};stroke-linecap:butt}
-.win{stroke:#e6c169;stroke-width:1.6}.win.thin{stroke-width:1}
-.door{stroke:#eef2f8;stroke-width:2}.swing{fill:none;stroke:#9fb2d4;stroke-width:.9;stroke-dasharray:3 2}
-.door.main,.swing.main{stroke:#f7dc93}.door.main{stroke-width:3}
-.acc{font-size:9.5px;font-weight:700;fill:#e6c169;letter-spacing:.06em}
-.rname{fill:#ffffff;font-weight:700}.rdim{fill:#9fb2d4;font-size:9.5px;font-family:'Space Mono',Menlo,monospace}
-.dimln{stroke:rgba(230,193,105,.6);stroke-width:.9}.dimln.outer{stroke:#e6c169;stroke-width:1.1}.tick{stroke:#e6c169;stroke-width:1.2}
-.dim{font-size:10px;fill:#eef2f8;font-family:'Space Mono',Menlo,monospace}
-.lvl{font-size:13px;font-weight:700;fill:#e6c169;letter-spacing:.08em;font-family:'Space Mono',Menlo,monospace}.lvl-a{font-size:11px;fill:#9fb2d4}
+.wall{fill:none;stroke:#EEF3F2;stroke-width:${WALL};stroke-linejoin:miter}
+.step{stroke:#A7BDB8;stroke-width:1}
+.gap{stroke:#0E1D1B;stroke-width:${WALL + 2};stroke-linecap:butt}
+.win{stroke:#3FA597;stroke-width:1.6}.win.thin{stroke-width:1}
+.door{stroke:#EEF3F2;stroke-width:2}.swing{fill:none;stroke:#A7BDB8;stroke-width:.9;stroke-dasharray:3 2}
+.door.main,.swing.main{stroke:#7CCDBF}.door.main{stroke-width:3}
+.acc{font-size:9.5px;font-weight:700;fill:#3FA597;letter-spacing:.06em}
+.rname{fill:#ffffff;font-weight:700}.rdim{fill:#A7BDB8;font-size:9.5px;font-family:'Space Mono',Menlo,monospace}
+.dimln{stroke:rgba(63,165,151,.6);stroke-width:.9}.dimln.outer{stroke:#3FA597;stroke-width:1.1}.tick{stroke:#3FA597;stroke-width:1.2}
+.dim{font-size:10px;fill:#EEF3F2;font-family:'Space Mono',Menlo,monospace}
+.lvl{font-size:13px;font-weight:700;fill:#3FA597;letter-spacing:.08em;font-family:'Space Mono',Menlo,monospace}.lvl-a{font-size:11px;fill:#A7BDB8}
 </style>
-<rect width="100%" height="100%" fill="#0a1836"/>
+<rect width="100%" height="100%" fill="#0F1F1D"/>
 ${body}
 </svg>`;
   return { svg, avisos: v.avisos, areas: v.areas, areaTotal: v.areaTotal, terreno: v.plano.terreno };

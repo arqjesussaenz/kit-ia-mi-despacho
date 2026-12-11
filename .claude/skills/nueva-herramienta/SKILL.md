@@ -37,8 +37,8 @@ Lee antes la herramienta más parecida y cópiale la forma:
 Archivos de la herramienta nueva:
 
 - `index.html`:
-  - `<html lang="es-MX">`, `<title>Nombre · IGB AEC Suite</title>`,
-    `<link rel="icon" href="../../shared/img/logo_igb.png">`,
+  - `<html lang="es-MX">`, `<title>Nombre · mas + arq</title>`,
+    `<link rel="icon" href="../../shared/img/icono-mas-arq.png">`,
     `<link rel="stylesheet" href="../../shared/css/aec-theme.css">`.
   - `<div id="header"></div>` y `appHeader(document.getElementById('header'), { num: 'NN', title: '…' })`
     importado de `../../shared/js/ui-components.js` (revisa cómo lo llama la herramienta modelo).
