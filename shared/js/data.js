@@ -12,6 +12,7 @@ export const DATA_FILES = {
   estructural: 'normativa_estructural_qro.json',
   fianzas: 'fianzas_retenciones.json',
   uma: 'uma_salarios.json',
+  aranceles: 'aranceles_caeq_2026.json',
 };
 
 const cache = new Map();

@@ -1,0 +1,1333 @@
+{
+ "_meta": {
+  "tier": 1,
+  "fecha": "2026-03",
+  "refresh": "yearly",
+  "fuente": "CAEQ / CICQ: Aranceles mínimos profesionales para DRO, formato FA-1 V.04-2026 (archivo ARANCELES-DRO-CICQ-CAEQ-BITACORA-29012026.xlsx); calculadora CALCULO-ARANCEL-PROYECTO.xls del CAEQ; Ley que fija el Arancel para el Cobro de Honorarios Profesionales de los Arquitectos en el Estado de Querétaro (P.O. 5-may-2006)",
+  "url": "https://caeq.org/areceles/",
+  "nota_uma": "La ley de 2006 expresa los rangos en salarios mínimos. Desde la reforma de desindexación (DOF 27-ene-2016) se usa la UMA; el propio formato DRO 2026 del CAEQ usa UMA 2026 = $117.31. Decisión del despacho: base UMA.",
+  "nota_clases": "La asignación de cada tipo de obra a una clase de proyecto (A–E) y a un tipo de bitácora es adaptación del kit (Tier 3) según las listas de la ley; el usuario puede cambiarla."
+ },
+ "dro": {
+  "base_ch": 990,
+  "b": 0.3,
+  "formula": "Arancel = CH × α × A_i × A_total^(−b)",
+  "horas_supervision": {
+   "factor": 0.4,
+   "divisor_ch": 2.5,
+   "minimo": 3
+  },
+  "parametrico_factor_ch": 10,
+  "desglose": [
+   {
+    "clave": "responsiva",
+    "concepto": "Responsiva DRO",
+    "pct": 60
+   },
+   {
+    "clave": "gestoria",
+    "concepto": "Gestoría en Ventanilla Única",
+    "pct": 10
+   },
+   {
+    "clave": "visitas",
+    "concepto": "Visitas de supervisión a obra",
+    "pct": 20
+   },
+   {
+    "clave": "terminacion",
+    "concepto": "Aviso de terminación de obra",
+    "pct": 10
+   }
+  ],
+  "notas": [
+   "Importes en pesos mexicanos; no incluyen IVA.",
+   "Se considera un periodo máximo de doce meses para la ejecución de los trabajos.",
+   "No incluye estudios, mecánica de suelos ni proyectos.",
+   "El importe únicamente considera las actividades contratadas.",
+   "No incluye viáticos a más de 25 km."
+  ],
+  "tipos": [
+   {
+    "id": 2,
+    "nombre": "Hab. unif. interes social",
+    "alfa": 0.68,
+    "clase": "B",
+    "bitacora": "casa"
+   },
+   {
+    "id": 3,
+    "nombre": "Hab. unif. popular",
+    "alfa": 0.88,
+    "clase": "B",
+    "bitacora": "casa"
+   },
+   {
+    "id": 4,
+    "nombre": "Hab. unif. residencial",
+    "alfa": 1.08,
+    "clase": "B",
+    "bitacora": "casa"
+   },
+   {
+    "id": 5,
+    "nombre": "Hab. unif. campestre",
+    "alfa": 1,
+    "clase": "B",
+    "bitacora": "casa"
+   },
+   {
+    "id": 6,
+    "nombre": "Plurifamiliar interes social",
+    "alfa": 0.578,
+    "clase": "D",
+    "bitacora": "desarrollos"
+   },
+   {
+    "id": 7,
+    "nombre": "Plurifamiliar popular",
+    "alfa": 0.748,
+    "clase": "D",
+    "bitacora": "desarrollos"
+   },
+   {
+    "id": 8,
+    "nombre": "Plurifamiliar residencial",
+    "alfa": 0.918,
+    "clase": "D",
+    "bitacora": "desarrollos"
+   },
+   {
+    "id": 9,
+    "nombre": "Plurifamiliar campestre",
+    "alfa": 0.85,
+    "clase": "D",
+    "bitacora": "desarrollos"
+   },
+   {
+    "id": 10,
+    "nombre": "Conjuntos hab. interes social",
+    "alfa": 0.65,
+    "clase": "D",
+    "bitacora": "desarrollos"
+   },
+   {
+    "id": 11,
+    "nombre": "Conjuntos hab. popular",
+    "alfa": 0.85,
+    "clase": "D",
+    "bitacora": "desarrollos"
+   },
+   {
+    "id": 12,
+    "nombre": "Conjuntos hab. residencial",
+    "alfa": 1.05,
+    "clase": "D",
+    "bitacora": "desarrollos"
+   },
+   {
+    "id": 13,
+    "nombre": "Conjuntos hab. campestre",
+    "alfa": 0.95,
+    "clase": "D",
+    "bitacora": "desarrollos"
+   },
+   {
+    "id": 14,
+    "nombre": "Edificios de menos de 5 niveles",
+    "alfa": 1,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 15,
+    "nombre": "Edificios de 5 a 12 niveles",
+    "alfa": 1.05,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 16,
+    "nombre": "Edificios de 12 a 20 niveles",
+    "alfa": 1.1,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 17,
+    "nombre": "Edificios de mas de 20 niveles",
+    "alfa": 1.15,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 18,
+    "nombre": "Servicio oficinas",
+    "alfa": 1.1,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 19,
+    "nombre": "Servicio bancos y of. publicas",
+    "alfa": 1.15,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 20,
+    "nombre": "Comercio almacenamiento y abasto",
+    "alfa": 0.5,
+    "clase": "E",
+    "bitacora": "industrial"
+   },
+   {
+    "id": 21,
+    "nombre": "Comercio tiendas de productos basicos",
+    "alfa": 0.9,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 22,
+    "nombre": "Comercio tiendas de especialidades",
+    "alfa": 1,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 23,
+    "nombre": "Comercio tiendas de autoservicio",
+    "alfa": 1.15,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 24,
+    "nombre": "Comercio tiendas departamentales",
+    "alfa": 1.1,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 25,
+    "nombre": "Centros comerciales",
+    "alfa": 1.2,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 26,
+    "nombre": "Comercio de materiales y vehiculos",
+    "alfa": 0.75,
+    "clase": "E",
+    "bitacora": "industrial"
+   },
+   {
+    "id": 27,
+    "nombre": "Comercio salones de belleza, lavanderias",
+    "alfa": 0.95,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 28,
+    "nombre": "Salud unidad medica de primer contacto",
+    "alfa": 0.9,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 29,
+    "nombre": "Salud clinicas",
+    "alfa": 1,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 30,
+    "nombre": "Salud clinica hospital",
+    "alfa": 1.15,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 31,
+    "nombre": "Salud hospital de primer nivel",
+    "alfa": 1.2,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 32,
+    "nombre": "Salud hospital de especialidades",
+    "alfa": 1.3,
+    "clase": "A",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 33,
+    "nombre": "Salud unidad de urgencias",
+    "alfa": 1.25,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 34,
+    "nombre": "Asistencia social casa cuna",
+    "alfa": 1.05,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 35,
+    "nombre": "Asistencia social guarderias",
+    "alfa": 1.02,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 36,
+    "nombre": "Asistencia social orfanatorios",
+    "alfa": 1,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 37,
+    "nombre": "Asistencia social centro de integracion juvenil",
+    "alfa": 0.95,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 38,
+    "nombre": "Asistencia social hogar indigentes",
+    "alfa": 0.8,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 39,
+    "nombre": "Asistencia social hogar de ancianos",
+    "alfa": 1,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 40,
+    "nombre": "Asistencia social velatorio",
+    "alfa": 0.8,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 41,
+    "nombre": "Asistencia animal",
+    "alfa": 0.5,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 42,
+    "nombre": "Educacion preescolar",
+    "alfa": 1.05,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 43,
+    "nombre": "Educacion primaria",
+    "alfa": 1.1,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 44,
+    "nombre": "Educacion secundaria",
+    "alfa": 1.15,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 45,
+    "nombre": "Educacion preparatoria",
+    "alfa": 1.2,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 46,
+    "nombre": "Escuela niños atipicos",
+    "alfa": 1.25,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 47,
+    "nombre": "Educacion superior",
+    "alfa": 1.3,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 48,
+    "nombre": "Institutos cientificos",
+    "alfa": 1.4,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 49,
+    "nombre": "Academias",
+    "alfa": 1.35,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 50,
+    "nombre": "Educacion secundaria y preparatoria abierta",
+    "alfa": 1,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 51,
+    "nombre": "Auditorios y centros de convenciones",
+    "alfa": 1.5,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 52,
+    "nombre": "Ferias, teatros y cines",
+    "alfa": 1.6,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 53,
+    "nombre": "Centros comunitarios y clubes sociales",
+    "alfa": 1.25,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 54,
+    "nombre": "Clubes campestres y de golf",
+    "alfa": 1.55,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 55,
+    "nombre": "Centros nocturnos",
+    "alfa": 1.65,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 56,
+    "nombre": "Hipodromos, galgodromos, velodromos, autodromos",
+    "alfa": 1.6,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 57,
+    "nombre": "Pistas de equitacion",
+    "alfa": 1,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 58,
+    "nombre": "Canales o lagos para regatas, campos de tiro",
+    "alfa": 1.1,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 59,
+    "nombre": "Plazas y explanadas deportivas",
+    "alfa": 0.75,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 60,
+    "nombre": "Jardines y parques",
+    "alfa": 0.55,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 61,
+    "nombre": "Centros deportivos y estadios",
+    "alfa": 1.3,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 62,
+    "nombre": "Albercas",
+    "alfa": 1.9,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 63,
+    "nombre": "Gimnasios, boliche, billares",
+    "alfa": 1.65,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 64,
+    "nombre": "Hoteles",
+    "alfa": 1.8,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 65,
+    "nombre": "Moteles",
+    "alfa": 1.5,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 66,
+    "nombre": "Casa de huespedes y albergues",
+    "alfa": 1,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 67,
+    "nombre": "Terminales de transporte terrestre",
+    "alfa": 1.3,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 68,
+    "nombre": "Estaciones de ferrocarril",
+    "alfa": 1.15,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 69,
+    "nombre": "Estacionamientos",
+    "alfa": 0.85,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 70,
+    "nombre": "Aeropuertos",
+    "alfa": 2,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 71,
+    "nombre": "Agencias y centrales de correo y telegrafo",
+    "alfa": 0.8,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 72,
+    "nombre": "Estaciones de radio",
+    "alfa": 1.95,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 73,
+    "nombre": "Estaciones de television",
+    "alfa": 2.05,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 74,
+    "nombre": "Plantas de tratamiento de aguas y subestaciones electricas",
+    "alfa": 2.15,
+    "clase": "E",
+    "bitacora": "industrial"
+   },
+   {
+    "id": 75,
+    "nombre": "Carcamos y bombas",
+    "alfa": 2.1,
+    "clase": "E",
+    "bitacora": "industrial"
+   },
+   {
+    "id": 76,
+    "nombre": "Basureros y rellenos sanitarios",
+    "alfa": 1.2,
+    "clase": "E",
+    "bitacora": "industrial"
+   },
+   {
+    "id": 77,
+    "nombre": "Garitas de policia y estaciones centrales",
+    "alfa": 0.75,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 78,
+    "nombre": "Encierro de vehiculos",
+    "alfa": 0.45,
+    "clase": "E",
+    "bitacora": "industrial"
+   },
+   {
+    "id": 79,
+    "nombre": "Bomberos",
+    "alfa": 0.95,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 80,
+    "nombre": "Reclusorio",
+    "alfa": 1.15,
+    "clase": "C",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 81,
+    "nombre": "Proteccion civil",
+    "alfa": 0.8,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 82,
+    "nombre": "Industria ligera",
+    "alfa": 0.5,
+    "clase": "E",
+    "bitacora": "industrial"
+   },
+   {
+    "id": 83,
+    "nombre": "Industria mediana",
+    "alfa": 0.7,
+    "clase": "E",
+    "bitacora": "industrial"
+   },
+   {
+    "id": 84,
+    "nombre": "Industria pesada",
+    "alfa": 0.9,
+    "clase": "E",
+    "bitacora": "industrial"
+   },
+   {
+    "id": 85,
+    "nombre": "Obra especial 0.75",
+    "alfa": 0.75,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 86,
+    "nombre": "Obra especial 0.8",
+    "alfa": 0.8,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 87,
+    "nombre": "Obra especial 0.85",
+    "alfa": 0.85,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 88,
+    "nombre": "Obra especial 0.9",
+    "alfa": 0.9,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 89,
+    "nombre": "Obra especial 0.95",
+    "alfa": 0.95,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 90,
+    "nombre": "Obra especial 1",
+    "alfa": 1,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 91,
+    "nombre": "Obra especial 1.05",
+    "alfa": 1.05,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 92,
+    "nombre": "Obra especial 1.1",
+    "alfa": 1.1,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 93,
+    "nombre": "Obra especial 1.15",
+    "alfa": 1.15,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 94,
+    "nombre": "Obra especial 1.2",
+    "alfa": 1.2,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 95,
+    "nombre": "Obra especial 1.25",
+    "alfa": 1.25,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 96,
+    "nombre": "Obra especial 1.3",
+    "alfa": 1.3,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 97,
+    "nombre": "Obra especial 1.35",
+    "alfa": 1.35,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 98,
+    "nombre": "Obra especial 1.4",
+    "alfa": 1.4,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 99,
+    "nombre": "Obra especial 1.45",
+    "alfa": 1.45,
+    "clase": "D",
+    "bitacora": "comercial"
+   },
+   {
+    "id": 100,
+    "nombre": "Obra especial 1.5",
+    "alfa": 1.5,
+    "clase": "D",
+    "bitacora": "comercial"
+   }
+  ]
+ },
+ "bitacora": {
+  "nota": "Precios de bitácora más IVA. Formato FA-1 usa el precio a público en general.",
+  "libro": {
+   "publico": 348,
+   "dro": 300
+  },
+  "cargo_adicional": 50,
+  "casa": {
+   "label": "Casa habitación",
+   "minimo": 150,
+   "hasta_m2": 100,
+   "tramos": [
+    [
+     100,
+     350,
+     1.5,
+     3.0
+    ]
+   ],
+   "tarifa_final": 3.0
+  },
+  "comercial": {
+   "label": "Comercial y servicios",
+   "minimo": 800,
+   "hasta_m2": 400,
+   "tramos": [
+    [
+     400,
+     1000,
+     2.0,
+     2.0
+    ]
+   ],
+   "tarifa_final": 2.0
+  },
+  "industrial": {
+   "label": "Industrial",
+   "minimo": 1250,
+   "hasta_m2": 500,
+   "tramos": [
+    [
+     500,
+     10000,
+     2.5,
+     2.5
+    ],
+    [
+     10000,
+     20000,
+     2.5,
+     2.5
+    ]
+   ],
+   "tarifa_final": 2.5
+  },
+  "desarrollos": {
+   "label": "Desarrollos (inmobiliario, comercial, industrial)",
+   "minimo": 2000,
+   "hasta_m2": 1000,
+   "tramos": [
+    [
+     1000,
+     5000,
+     2.0,
+     1.9
+    ],
+    [
+     5000,
+     10000,
+     1.9,
+     1.8
+    ],
+    [
+     10000,
+     20000,
+     1.8,
+     1.5
+    ]
+   ],
+   "tarifa_final": 1.5
+  },
+  "obra_publica": {
+   "label": "Obra pública",
+   "minimo": 400,
+   "hasta_monto": 2000000,
+   "tramo": [
+    2000000,
+    10000000,
+    0.0002,
+    0.0001
+   ],
+   "pct_final": 0.0001,
+   "sin_cargo_adicional": true
+  }
+ },
+ "proyecto": {
+  "clases": {
+   "A": {
+    "label": "Clase A",
+    "desc": "Hospitales de especialidades, hoteles de cinco estrellas, ampliaciones, remodelaciones, decoraciones, monumentos"
+   },
+   "B": {
+    "label": "Clase B",
+    "desc": "Casas habitación"
+   },
+   "C": {
+    "label": "Clase C",
+    "desc": "Hospitales, laboratorios, clínicas, hoteles, clubes, baños, restaurantes, cines, teatros, auditorios, museos, templos, cárceles, terminales de transporte, centros deportivos"
+   },
+   "D": {
+    "label": "Clase D",
+    "desc": "Multifamiliares, departamentos, oficinas, centros comerciales, estacionamientos, escuelas, bibliotecas, guarderías, bancos, edificios públicos, centros culturales, servicios funerarios"
+   },
+   "E": {
+    "label": "Clase E",
+    "desc": "Fábricas, talleres, mercados, bodegas, rastros, centrales de abasto, gasolinerías"
+   }
+  },
+  "tasas_nota": "Rangos en UMA del costo estimado de la obra (límite superior de cada rango); tasa sobre el costo de la obra = proyecto arquitectónico completo.",
+  "tasas": {
+   "A": [
+    [
+     1000.0,
+     0.0646
+    ],
+    [
+     2500.0,
+     0.0603
+    ],
+    [
+     4000.0,
+     0.0575
+    ],
+    [
+     6000.0,
+     0.0546
+    ],
+    [
+     8000.0,
+     0.0524
+    ],
+    [
+     10000.0,
+     0.0506
+    ],
+    [
+     15000.0,
+     0.0476
+    ],
+    [
+     20000.0,
+     0.0459
+    ],
+    [
+     25000.0,
+     0.0448
+    ],
+    [
+     30000.0,
+     0.044
+    ],
+    [
+     40000.0,
+     0.0426
+    ],
+    [
+     50000.0,
+     0.0415
+    ],
+    [
+     60000.0,
+     0.0405
+    ],
+    [
+     80000.0,
+     0.0392
+    ],
+    [
+     100000.0,
+     0.0384
+    ],
+    [
+     null,
+     0.0375
+    ]
+   ],
+   "B": [
+    [
+     1000.0,
+     0.0415
+    ],
+    [
+     2500.0,
+     0.0374
+    ],
+    [
+     4000.0,
+     0.0351
+    ],
+    [
+     6000.0,
+     0.0331
+    ],
+    [
+     8000.0,
+     0.0317
+    ],
+    [
+     10000.0,
+     0.0306
+    ],
+    [
+     15000.0,
+     0.0288
+    ],
+    [
+     20000.0,
+     0.0277
+    ],
+    [
+     25000.0,
+     0.0267
+    ],
+    [
+     30000.0,
+     0.0261
+    ],
+    [
+     40000.0,
+     0.025
+    ],
+    [
+     50000.0,
+     0.024
+    ],
+    [
+     60000.0,
+     0.0231
+    ],
+    [
+     80000.0,
+     0.0218
+    ],
+    [
+     100000.0,
+     0.021
+    ],
+    [
+     null,
+     0.0202
+    ]
+   ],
+   "C": [
+    [
+     1000.0,
+     0.041
+    ],
+    [
+     2500.0,
+     0.0349
+    ],
+    [
+     4000.0,
+     0.0322
+    ],
+    [
+     6000.0,
+     0.0299
+    ],
+    [
+     8000.0,
+     0.0285
+    ],
+    [
+     10000.0,
+     0.0273
+    ],
+    [
+     15000.0,
+     0.0256
+    ],
+    [
+     20000.0,
+     0.0245
+    ],
+    [
+     25000.0,
+     0.0236
+    ],
+    [
+     30000.0,
+     0.0229
+    ],
+    [
+     40000.0,
+     0.0219
+    ],
+    [
+     50000.0,
+     0.0211
+    ],
+    [
+     60000.0,
+     0.0205
+    ],
+    [
+     80000.0,
+     0.0193
+    ],
+    [
+     100000.0,
+     0.019
+    ],
+    [
+     150000.0,
+     0.0178
+    ],
+    [
+     250000.0,
+     0.0166
+    ],
+    [
+     500000.0,
+     0.0154
+    ],
+    [
+     1000000.0,
+     0.0148
+    ],
+    [
+     null,
+     0.0141
+    ]
+   ],
+   "D": [
+    [
+     1000.0,
+     0.0356
+    ],
+    [
+     2500.0,
+     0.03
+    ],
+    [
+     4000.0,
+     0.0277
+    ],
+    [
+     6000.0,
+     0.0257
+    ],
+    [
+     8000.0,
+     0.0244
+    ],
+    [
+     10000.0,
+     0.0229
+    ],
+    [
+     15000.0,
+     0.022
+    ],
+    [
+     20000.0,
+     0.0211
+    ],
+    [
+     25000.0,
+     0.0204
+    ],
+    [
+     30000.0,
+     0.0198
+    ],
+    [
+     40000.0,
+     0.0189
+    ],
+    [
+     50000.0,
+     0.0183
+    ],
+    [
+     60000.0,
+     0.0178
+    ],
+    [
+     80000.0,
+     0.0169
+    ],
+    [
+     100000.0,
+     0.0163
+    ],
+    [
+     150000.0,
+     0.0154
+    ],
+    [
+     250000.0,
+     0.0144
+    ],
+    [
+     500000.0,
+     0.0136
+    ],
+    [
+     1000000.0,
+     0.013
+    ],
+    [
+     null,
+     0.0124
+    ]
+   ],
+   "E": [
+    [
+     1000.0,
+     0.0307
+    ],
+    [
+     2500.0,
+     0.025
+    ],
+    [
+     4000.0,
+     0.0227
+    ],
+    [
+     6000.0,
+     0.021
+    ],
+    [
+     8000.0,
+     0.0198
+    ],
+    [
+     10000.0,
+     0.019
+    ],
+    [
+     15000.0,
+     0.0178
+    ],
+    [
+     20000.0,
+     0.0171
+    ],
+    [
+     25000.0,
+     0.0166
+    ],
+    [
+     30000.0,
+     0.0162
+    ],
+    [
+     40000.0,
+     0.0156
+    ],
+    [
+     50000.0,
+     0.0151
+    ],
+    [
+     60000.0,
+     0.0148
+    ],
+    [
+     80000.0,
+     0.0142
+    ],
+    [
+     100000.0,
+     0.0138
+    ],
+    [
+     150000.0,
+     0.0132
+    ],
+    [
+     250000.0,
+     0.0124
+    ],
+    [
+     500000.0,
+     0.0117
+    ],
+    [
+     1000000.0,
+     0.0112
+    ],
+    [
+     null,
+     0.0106
+    ]
+   ]
+  },
+  "etapas": [
+   {
+    "clave": "preliminares",
+    "concepto": "Estudios preliminares",
+    "recargo_aislado": 33.25
+   },
+   {
+    "clave": "diseno",
+    "concepto": "Diseño arquitectónico detallado",
+    "recargo_aislado": 26.6
+   },
+   {
+    "clave": "memoria",
+    "concepto": "Memoria descriptiva, especificaciones y estimación de costos",
+    "recargo_aislado": 6.65
+   },
+   {
+    "clave": "coordinacion",
+    "concepto": "Coordinación de especialidades y servicios complementarios",
+    "recargo_aislado": 6.65
+   }
+  ],
+  "repeticion_pct": [
+   40,
+   30,
+   20,
+   10,
+   5
+  ],
+  "conjunto_pct": 10,
+  "direccion_obra_pct": [
+   6,
+   9
+  ],
+  "administracion_obra_pct": [
+   4,
+   6
+  ],
+  "consulta_uma_hora": {
+   "despacho": 12,
+   "fuera_despacho_25km": 15,
+   "por_escrito": 15
+  },
+  "articulos": {
+   "tasas": "Art. 17 fr. III",
+   "conjunto": "Art. 17 fr. IV",
+   "parciales": "Art. 17 fr. V y art. 18",
+   "direccion": "Art. 17 fr. VI",
+   "administracion": "Art. 17 fr. VII",
+   "consulta": "Art. 17 fr. I",
+   "repeticion": "Art. 20",
+   "adicionales": "Art. 21",
+   "beneficio_social": "Art. 22"
+  },
+  "etapas_pct_por_clase": {
+   "A": [
+    50,
+    33,
+    12,
+    5
+   ],
+   "B": [
+    45,
+    33,
+    12,
+    10
+   ],
+   "C": [
+    50,
+    33,
+    12,
+    5
+   ],
+   "D": [
+    50,
+    33,
+    12,
+    5
+   ],
+   "E": [
+    50,
+    33,
+    12,
+    5
+   ],
+   "_nota": "Porcentajes del proyecto completo por etapa, en el orden de 'etapas'. Tomados de la calculadora CALCULO-ARANCEL-PROYECTO.xls del CAEQ: la clase B (casa habitación) reparte 45/33/12/10; las demás 50/33/12/5."
+  }
+ }
+}

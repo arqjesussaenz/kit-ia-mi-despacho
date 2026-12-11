@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honorarios DRO y proyecto · mas + arq</title>
+<link rel="icon" href="../../shared/img/icono-mas-arq.png">
+<link rel="stylesheet" href="../../shared/css/aec-theme.css">
+<style>
+  .modo-tabs { margin-bottom: 4px; }
+  .modo-tabs a {
+    font-size: .92rem; font-weight: 600; color: var(--text-dim); text-decoration: none;
+    border-bottom: 2px solid transparent; padding: 10px 14px; white-space: nowrap;
+  }
+  .modo-tabs a:hover { color: var(--paper); }
+  .modo-tabs a[aria-current=page] { color: var(--gold-bright); border-bottom-color: var(--gold); }
+  .checks { display: grid; gap: 8px; margin: 4px 0 14px; }
+  .checks label { display: flex; gap: 8px; align-items: flex-start; font-size: .88rem; cursor: pointer; line-height: 1.35; }
+  .checks label input { margin-top: 3px; }
+  .checks .pct { margin-left: auto; font-family: var(--mono); font-size: .75rem; color: var(--text-dim); white-space: nowrap; }
+  .sub-card { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 6px; }
+  .sub-card h3 { margin: 0 0 10px; font-size: 1rem; }
+  .uso-row { display: grid; grid-template-columns: minmax(0, 1fr) 96px 34px; gap: 8px; align-items: end; margin-bottom: 8px; }
+  .uso-row .field { margin: 0; }
+  .uso-row button { min-height: 40px; padding: 0; }
+  .presets-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .formula { font-family: var(--mono); font-size: .8rem; color: var(--text-dim); background: var(--surface-sunken); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; overflow-x: auto; }
+  table.data td.num, table.data th.num { white-space: nowrap; }
+  table.data tr.precio td { font-weight: 700; color: var(--gold-bright); }
+  .carta { width: 100%; min-height: 180px; font: inherit; font-size: .9rem; }
+  .hidden { display: none !important; }
+  @media print { .modo-tabs { display: none; } }
+</style>
+</head>
+<body>
+<div id="header"></div>
+
+<main class="container page stack">
+  <nav class="tabs modo-tabs no-print" aria-label="Tipo de presupuesto">
+    <a href="./">Obra</a>
+    <a href="honorarios.html" aria-current="page">Honorarios DRO y proyecto</a>
+  </nav>
+
+  <section class="card no-print" aria-label="Ejemplos">
+    <div class="card-title"><h3 style="margin:0">Ejemplos rápidos</h3><span class="spacer"></span><span class="eyebrow">Arancel CAEQ 2026</span></div>
+    <div class="presets-row" id="presets"></div>
+  </section>
+
+  <div class="layout-sidebar">
+    <!-- ================= FORM ================= -->
+    <form id="form" class="card no-print" autocomplete="off">
+      <div class="card-title"><h2 style="margin:0">Datos del servicio</h2></div>
+
+      <div class="field"><label for="cliente">Cliente</label><input id="cliente" name="cliente" maxlength="120" placeholder="Nombre del cliente o empresa"></div>
+      <div class="field"><label for="obra">Obra / proyecto</label><input id="obra" name="obra" maxlength="160" placeholder="Ej. Casa habitación Lote 14"></div>
+      <div class="field"><label for="ubicacion">Ubicación</label><input id="ubicacion" name="ubicacion" maxlength="160" placeholder="Fraccionamiento, municipio"></div>
+
+      <div class="field" style="margin-bottom:6px"><span style="font-size:.88rem;font-weight:600;color:var(--paper)">Tipo de obra y m² construidos</span>
+        <span class="hint">Si la obra tiene varios usos (ej. casa + local), agrega cada uno: el arancel DRO usa el área total.</span></div>
+      <div id="usos"></div>
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-uso" style="margin-bottom:14px">+ Agregar otro uso</button>
+
+      <div class="field">
+        <span style="font-size:.88rem;font-weight:600;color:var(--paper)">Servicios a cotizar</span>
+        <div class="checks">
+          <label><input type="checkbox" name="srv_dro" checked> Director Responsable de Obra (DRO)</label>
+          <label><input type="checkbox" name="srv_proy" checked> Proyecto arquitectónico</label>
+        </div>
+      </div>
+
+      <!-- DRO -->
+      <div class="sub-card" id="sec-dro">
+        <h3>DRO</h3>
+        <div class="checks" id="dro-conceptos"></div>
+        <div class="grid-2" style="gap:12px">
+          <div class="field"><label for="bitacora">Bitácora</label><select id="bitacora" name="bitacora"></select></div>
+          <div class="field"><label for="adicionales">Adicionales ($)</label><input id="adicionales" name="adicionales" type="number" min="0" step="100" value="0" inputmode="decimal"><span class="hint">Viáticos a más de 25 km, etc.</span></div>
+        </div>
+        <details>
+          <summary class="dim" style="font-size:.82rem;cursor:pointer">Avanzado</summary>
+          <div class="field" style="margin-top:10px"><label for="ch">Base del arancel CH</label><input id="ch" name="ch" type="number" min="990" step="1" value="990"><span class="hint">CAEQ: 990 a partir del 1-feb-2026 (no puede ser menor).</span></div>
+        </details>
+      </div>
+
+      <!-- PROYECTO -->
+      <div class="sub-card" id="sec-proy">
+        <h3>Proyecto arquitectónico</h3>
+        <div class="field"><label for="clase">Clase del proyecto (ley de arancel)</label><select id="clase" name="clase"></select><span class="hint" id="clase-hint"></span></div>
+        <div class="checks"><label><input type="checkbox" name="remodelacion"> Es remodelación o ampliación (clase A)</label></div>
+        <div class="grid-2" style="gap:12px">
+          <div class="field"><label for="costo_m2">Costo de obra por m²</label><input id="costo_m2" name="costo_m2" type="number" min="0" step="100" inputmode="decimal"><span class="hint" id="costo-hint"></span></div>
+          <div class="field"><label for="unidades">Unidades iguales</label><input id="unidades" name="unidades" type="number" min="1" max="999" step="1" value="1"><span class="hint">Prototipo repetido (art. 20)</span></div>
+        </div>
+        <span style="font-size:.88rem;font-weight:600;color:var(--paper)">Etapas contratadas</span>
+        <div class="checks" id="etapas"></div>
+        <div class="checks"><label><input type="checkbox" name="conjunto"> Proyecto de conjunto (+10 % de la suma)</label></div>
+        <div class="grid-2" style="gap:12px">
+          <div class="field"><label for="direccion">Dirección de obra</label><select id="direccion" name="direccion"><option value="0">No incluir</option><option>6</option><option>7</option><option>8</option><option>9</option></select><span class="hint">% del costo de obra (6–9 %)</span></div>
+          <div class="field"><label for="administracion">Administración de obra</label><select id="administracion" name="administracion"><option value="0">No incluir</option><option>4</option><option>5</option><option>6</option></select><span class="hint">% del costo de obra (4–6 %)</span></div>
+        </div>
+        <div class="grid-2" style="gap:12px">
+          <div class="field"><label for="h_despacho">Consulta en despacho (h)</label><input id="h_despacho" name="h_despacho" type="number" min="0" step="0.5" value="0"><span class="hint">12 UMA por hora</span></div>
+          <div class="field"><label for="h_fuera">Consulta fuera, ≤25 km (h)</label><input id="h_fuera" name="h_fuera" type="number" min="0" step="0.5" value="0"><span class="hint">15 UMA por hora</span></div>
+        </div>
+      </div>
+
+      <!-- PRECIO -->
+      <div class="sub-card">
+        <h3>Tu precio</h3>
+        <div class="grid-2" style="gap:12px">
+          <div class="field"><label for="ajuste">Ajuste sobre el arancel (%)</label><input id="ajuste" name="ajuste" type="number" min="-90" max="300" step="1" value="0"><span class="hint">0 = arancel mínimo. Ej. 15 = 15 % arriba.</span></div>
+          <div class="field"><label for="anticipo">Anticipo de proyecto (%)</label><input id="anticipo" name="anticipo" type="number" min="0" max="100" step="5" value="30"></div>
+        </div>
+        <div class="grid-2" style="gap:12px">
+          <div class="field"><label for="meses">Meses de obra</label><input id="meses" name="meses" type="number" min="1" max="12" step="1" value="6"><span class="hint">Para pagos mensuales (máx. 12 en DRO)</span></div>
+          <div class="field" style="justify-content:center"><div class="checks"><label><input type="checkbox" name="social"> Beneficio social (art. 22)</label></div></div>
+        </div>
+      </div>
+      <p class="disclaimer" id="form-disclaimer"></p>
+    </form>
+
+    <!-- ================= RESULT ================= -->
+    <section id="result" aria-live="polite"></section>
+  </div>
+</main>
+
+<script type="module">
+import { loadData, tierBadge } from '../../shared/js/data.js';
+import { generateText, hasClaudeKey, AECError } from '../../shared/js/claude-client.js';
+import {
+  arancelDRO, costoBitacora, cobroDRO, honorariosProyecto, precioDespacho, conIva, calendarioPagos, tipoPorId,
+} from '../../shared/js/honorarios.js';
+import { appHeader, openSettings, toast, banner, busy, fmt, escapeHtml, exportExcel, slug } from '../../shared/js/ui-components.js';
+import { createPdf } from '../../shared/js/pdf-export.js';
+
+const $ = (s) => document.querySelector(s);
+appHeader($('#header'), { num: '01', title: 'Honorarios DRO y proyecto' });
+
+const DISCLAIMER = 'Cálculo de referencia con el arancel mínimo del Colegio de Arquitectos del Estado de Querétaro (CAEQ/CICQ 2026) y la Ley de Arancel de Arquitectos de Querétaro. La forma preferente de fijar honorarios es el contrato entre las partes (art. 2). Verifique valores vigentes con el Colegio.';
+$('#form-disclaimer').textContent = DISCLAIMER;
+
+const data = await loadData('aranceles', 'uma', 'fianzas');
+const AR = data.aranceles;
+const UMA = data.uma.uma['2026'].diario;
+const IVA = data.fianzas.iva;
+const STORE = 'honorarios_form_v1';
+let current = null;
+let carta = '';
+
+// ---------- groups for the 99 tipos ----------
+const GRUPOS = [
+  [2, 13, 'Habitacional'], [14, 17, 'Edificios'], [18, 27, 'Oficinas y comercio'], [28, 33, 'Salud'],
+  [34, 41, 'Asistencia social'], [42, 50, 'Educación'], [51, 63, 'Cultura, recreación y deporte'], [64, 66, 'Hospedaje'],
+  [67, 73, 'Transporte y comunicaciones'], [74, 81, 'Infraestructura y seguridad'], [82, 84, 'Industria'], [85, 100, 'Obra especial (α a elegir)'],
+];
+const tipoOptions = GRUPOS.map(([a, b, g]) => `<optgroup label="${g}">${AR.dro.tipos.filter((t) => t.id >= a && t.id <= b)
+  .map((t) => `<option value="${t.id}">${escapeHtml(t.nombre)} · α ${t.alfa}</option>`).join('')}</optgroup>`).join('');
+
+function addUso(tipoId = 4, m2 = '') {
+  const n = $('#usos').children.length;
+  if (n >= 5) { toast('Máximo 5 usos por obra (formato FA-1)'); return; }
+  const row = document.createElement('div');
+  row.className = 'uso-row';
+  row.innerHTML = `<div class="field"><select name="uso_tipo" aria-label="Tipo de obra">${tipoOptions}</select></div>
+    <div class="field"><input name="uso_m2" type="number" min="1" step="1" inputmode="decimal" placeholder="m²" aria-label="m² construidos" value="${m2}"></div>
+    <button type="button" class="btn btn-ghost" title="Quitar uso" aria-label="Quitar uso" ${n === 0 ? 'disabled' : ''}>×</button>`;
+  row.querySelector('select').value = tipoId;
+  row.querySelector('button').addEventListener('click', () => { row.remove(); onChange(); });
+  $('#usos').appendChild(row);
+}
+
+// ---------- static form parts ----------
+$('#dro-conceptos').innerHTML = AR.dro.desglose.map((d) => `<label><input type="checkbox" name="dro_${d.clave}" checked> ${escapeHtml(d.concepto)}<span class="pct">${d.pct} %</span></label>`).join('');
+$('#bitacora').innerHTML = `<option value="auto">Automática según el tipo de obra</option>`
+  + ['casa', 'comercial', 'industrial', 'desarrollos', 'obra_publica'].map((k) => `<option value="${k}">${escapeHtml(AR.bitacora[k].label)}</option>`).join('')
+  + `<option value="no">No incluir</option>`;
+$('#clase').innerHTML = `<option value="auto">Automática según el tipo de obra</option>`
+  + Object.entries(AR.proyecto.clases).map(([k, c]) => `<option value="${k}">${c.label} · ${escapeHtml(c.desc.split(',').slice(0, 3).join(','))}…</option>`).join('');
+$('#etapas').innerHTML = AR.proyecto.etapas.map((e) => `<label><input type="checkbox" name="et_${e.clave}" checked> ${escapeHtml(e.concepto)}<span class="pct" data-etapa="${e.clave}"></span></label>`).join('');
+$('#btn-uso').addEventListener('click', () => { addUso(); onChange(); });
+
+// ---------- presets ----------
+const PRESETS = [
+  { label: 'Casa residencial 180 m²', v: { obra: 'Casa habitación residencial', usos: [[4, 180]], costo_m2: 12000, unidades: 1 } },
+  { label: 'Prototipo 6×18 · 10 casas', v: { obra: 'Prototipo de vivienda 6×18 m (10 unidades)', usos: [[3, 105]], costo_m2: 9500, unidades: 10 } },
+  { label: 'Casa + local 150 + 60 m²', v: { obra: 'Casa habitación con local comercial', usos: [[4, 150], [22, 60]], costo_m2: 11500, unidades: 1 } },
+  { label: 'Remodelación 90 m²', v: { obra: 'Remodelación de vivienda', usos: [[4, 90]], costo_m2: 8000, unidades: 1, remodelacion: true } },
+  { label: 'Nave industrial 1,200 m²', v: { obra: 'Nave industrial ligera', usos: [[82, 1200]], costo_m2: 6500, unidades: 1 } },
+];
+$('#presets').innerHTML = PRESETS.map((p, i) => `<button type="button" class="btn btn-sm" data-preset="${i}">${escapeHtml(p.label)}</button>`).join('');
+$('#presets').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-preset]');
+  if (!b) return;
+  const p = PRESETS[Number(b.dataset.preset)].v;
+  fillForm({ ...defaults(), ...p });
+  onChange();
+  toast(`Ejemplo cargado: ${b.textContent}`);
+});
+
+function defaults() {
+  return {
+    cliente: '', obra: '', ubicacion: '', usos: [[4, 180]], srv_dro: true, srv_proy: true,
+    dro: Object.fromEntries(AR.dro.desglose.map((d) => [d.clave, true])), bitacora: 'auto', adicionales: 0, ch: AR.dro.base_ch,
+    clase: 'auto', remodelacion: false, costo_m2: '', unidades: 1,
+    etapas: Object.fromEntries(AR.proyecto.etapas.map((e) => [e.clave, true])), conjunto: false, direccion: '0', administracion: '0',
+    h_despacho: 0, h_fuera: 0, ajuste: 0, anticipo: 30, meses: 6, social: false,
+  };
+}
+
+function readForm() {
+  const f = $('#form');
+  const val = (n) => f.elements[n]?.value;
+  const chk = (n) => !!f.elements[n]?.checked;
+  const usos = [...$('#usos').children].map((row) => [Number(row.querySelector('select').value), Number(row.querySelector('input').value) || 0]);
+  return {
+    cliente: val('cliente').trim(), obra: val('obra').trim(), ubicacion: val('ubicacion').trim(), usos,
+    srv_dro: chk('srv_dro'), srv_proy: chk('srv_proy'),
+    dro: Object.fromEntries(AR.dro.desglose.map((d) => [d.clave, chk(`dro_${d.clave}`)])),
+    bitacora: val('bitacora'), adicionales: Number(val('adicionales')) || 0, ch: Number(val('ch')) || AR.dro.base_ch,
+    clase: val('clase'), remodelacion: chk('remodelacion'), costo_m2: val('costo_m2'), unidades: Number(val('unidades')) || 1,
+    etapas: Object.fromEntries(AR.proyecto.etapas.map((e) => [e.clave, chk(`et_${e.clave}`)])), conjunto: chk('conjunto'),
+    direccion: val('direccion'), administracion: val('administracion'),
+    h_despacho: Number(val('h_despacho')) || 0, h_fuera: Number(val('h_fuera')) || 0,
+    ajuste: Number(val('ajuste')) || 0, anticipo: Number(val('anticipo')) || 0, meses: Number(val('meses')) || 1, social: chk('social'),
+  };
+}
+
+function fillForm(v) {
+  const f = $('#form');
+  const set = (n, x) => { if (f.elements[n]) f.elements[n].value = x; };
+  const tick = (n, x) => { if (f.elements[n]) f.elements[n].checked = !!x; };
+  ['cliente', 'obra', 'ubicacion', 'bitacora', 'adicionales', 'ch', 'clase', 'costo_m2', 'unidades', 'direccion', 'administracion', 'h_despacho', 'h_fuera', 'ajuste', 'anticipo', 'meses'].forEach((n) => set(n, v[n] ?? ''));
+  ['srv_dro', 'srv_proy', 'remodelacion', 'conjunto', 'social'].forEach((n) => tick(n, v[n]));
+  Object.entries(v.dro || {}).forEach(([k, x]) => tick(`dro_${k}`, x));
+  Object.entries(v.etapas || {}).forEach(([k, x]) => tick(`et_${k}`, x));
+  $('#usos').innerHTML = '';
+  (v.usos?.length ? v.usos : [[4, '']]).forEach(([t, m]) => addUso(t, m));
+}
+
+// ---------- calculation ----------
+function compute(v) {
+  const usos = v.usos.filter(([, m]) => m > 0).map(([tipoId, m2]) => ({ tipoId, m2 }));
+  const m2 = usos.reduce((a, u) => a + u.m2, 0);
+  const principal = usos.length ? tipoPorId(AR, usos.reduce((a, u) => (u.m2 > a.m2 ? u : a)).tipoId) : null;
+  const avisos = [];
+  if (!usos.length) return { vacio: true };
+
+  const arancel = arancelDRO(AR, usos, { ch: v.ch });
+  const paramM2 = arancel.parametricoM2;
+  const costoM2 = Number(v.costo_m2) > 0 ? Number(v.costo_m2) : paramM2;
+  let dro = null;
+  let bit = null;
+  if (v.srv_dro) {
+    const bitTipo = v.bitacora === 'auto' ? principal.bitacora : v.bitacora;
+    if (bitTipo !== 'no') bit = costoBitacora(AR, bitTipo, { m2, monto: costoM2 * m2 });
+    dro = cobroDRO(AR, { arancel, conceptos: Object.keys(v.dro).filter((k) => v.dro[k]), bitacora: bit, adicionales: v.adicionales });
+    if (v.meses > 12) avisos.push({ nivel: 'warn', texto: 'El arancel DRO considera máximo doce meses de obra; más tiempo se cobra aparte.' });
+  }
+
+  const claseAuto = v.remodelacion ? 'A' : principal.clase;
+  const clase = v.clase === 'auto' ? claseAuto : v.clase;
+  let proy = null;
+  if (v.srv_proy) {
+    proy = honorariosProyecto(AR, {
+      clase, costoObra: costoM2 * m2, uma: UMA,
+      etapas: Object.keys(v.etapas).filter((k) => v.etapas[k]), unidades: v.unidades, conjunto: v.conjunto,
+      direccionPct: Number(v.direccion), administracionPct: Number(v.administracion),
+      consulta: { despacho: v.h_despacho, fuera: v.h_fuera },
+    });
+    avisos.push(...proy.avisos);
+    if (!proy.etapas.length && !proy.otros.length) avisos.push({ nivel: 'warn', texto: 'No hay etapas de proyecto seleccionadas.' });
+  }
+
+  const bitTotal = bit && dro ? bit.total : 0;
+  const honorariosArancel = (dro ? dro.subtotal - bitTotal : 0) + (proy ? proy.total : 0);
+  const precio = precioDespacho(honorariosArancel, v.ajuste, v.social);
+  avisos.push(...precio.avisos);
+  const factor = honorariosArancel > 0 ? precio.precio / honorariosArancel : 1;
+  const subtotal = precio.precio + bitTotal;
+  const totales = conIva(subtotal, IVA);
+  const cal = calendarioPagos({ dro, proyecto: proy, factor, anticipoPct: v.anticipo, mesesObra: v.meses });
+  return { v, usos, m2, principal, arancel, dro, bit, proy, clase, claseAuto, costoM2, paramM2, honorariosArancel, precio, factor, subtotal, totales, cal, avisos };
+}
+
+// ---------- rendering ----------
+const row = (cells) => `<tr>${cells.join('')}</tr>`;
+const td = (x, cls = '') => `<td class="${cls}">${x}</td>`;
+
+function render(c) {
+  if (c.vacio) {
+    $('#result').innerHTML = `<div class="empty"><div class="big">$ DRO</div><p style="margin:0">Captura el tipo de obra y los m² construidos.</p></div>`;
+    current = null;
+    return;
+  }
+  current = c;
+  const { v, arancel, dro, proy, precio, totales } = c;
+  const F = c.factor;
+  const usd = (n) => fmt.money(n * F);
+
+  // form hints that depend on the calculation
+  $('#costo-hint').innerHTML = Number(v.costo_m2) > 0
+    ? `Costo de obra: ${fmt.money0(c.costoM2 * c.m2)}`
+    : `Vacío = paramétrico CAEQ ${fmt.money0(c.paramM2)}/m² (${fmt.money0(c.costoM2 * c.m2)})`;
+  $('#clase-hint').textContent = `Automática: clase ${c.claseAuto} · ${AR.proyecto.clases[c.claseAuto].desc.split(',').slice(0, 4).join(',')}…`;
+  const pcts = AR.proyecto.etapas_pct_por_clase[c.clase];
+  document.querySelectorAll('[data-etapa]').forEach((el, i) => { el.textContent = `${pcts[i]} %`; });
+  $('#sec-dro').classList.toggle('hidden', !v.srv_dro);
+  $('#sec-proy').classList.toggle('hidden', !v.srv_proy);
+
+  const usosTxt = c.usos.map((u) => `${tipoPorId(AR, u.tipoId).nombre} ${fmt.num(u.m2)} m²`).join(' + ');
+
+  const droCard = dro ? `
+    <div class="card">
+      <div class="card-title"><h3 style="margin:0">Director Responsable de Obra</h3><span class="spacer"></span>${tierBadge(1)}</div>
+      <div class="formula">Arancel = CH × α × A × A<sub>total</sub><sup>−${arancel.b}</sup> · CH ${fmt.num(arancel.ch)} · A<sub>total</sub> ${fmt.num(arancel.areaTotal)} m²</div>
+      <div class="table-wrap" style="box-shadow:none;margin-top:10px"><table class="data">
+        <thead><tr><th>Uso</th><th class="num">α</th><th class="num">m²</th><th class="num">Arancel</th><th class="num">Horas superv.</th><th class="num">Paramétrico obra</th></tr></thead>
+        <tbody>${arancel.detalle.map((l) => row([td(escapeHtml(l.tipo)), td(l.alfa, 'num'), td(fmt.num(l.m2), 'num'), td(fmt.money(l.importe), 'num'), td(fmt.num(l.horasSupervision), 'num'), td(fmt.money0(l.parametrico), 'num')])).join('')}
+          <tr class="total"><td colspan="3">Arancel mínimo DRO · ${fmt.money0(arancel.porM2)}/m²</td><td class="num">${fmt.money(arancel.total)}</td><td class="num">${fmt.num(arancel.horasSupervision)}</td><td class="num">${fmt.money0(arancel.parametrico)}</td></tr>
+        </tbody></table></div>
+      <div class="eyebrow" style="margin:14px 0 4px">Desglose para cobro</div>
+      <div class="table-wrap" style="box-shadow:none"><table class="data">
+        <thead><tr><th>Concepto</th><th class="num">%</th><th class="num">Arancel</th><th class="num">Tu precio</th></tr></thead>
+        <tbody>${dro.lineas.map((l) => row([td(escapeHtml(l.concepto)), td(l.pct != null ? `${l.pct} %` : '—', 'num'), td(fmt.money(l.importe), 'num'), td(l.clave === 'bitacora' ? fmt.money(l.importe) : usd(l.importe), 'num')])).join('')}
+          <tr class="total"><td colspan="2">Subtotal DRO</td><td class="num">${fmt.money(dro.subtotal)}</td><td class="num">${fmt.money(dro.subtotal * F - (c.bit ? c.bit.total * (F - 1) : 0))}</td></tr>
+        </tbody></table></div>
+      ${c.bit ? `<p class="dim" style="font-size:.8rem;margin:8px 0 0">Bitácora ${escapeHtml(c.bit.label)}: ${fmt.money(c.bit.base)} + libro ${fmt.money(c.bit.libro)}${c.bit.adicional ? ` + ${fmt.money(c.bit.adicional)}` : ''}. Pago al Colegio, más IVA; no se ajusta con tu precio.</p>` : ''}
+      <ul class="dim" style="font-size:.8rem;margin:8px 0 0;padding-left:18px">${AR.dro.notas.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>
+    </div>` : '';
+
+  const proyCard = proy ? `
+    <div class="card">
+      <div class="card-title"><h3 style="margin:0">Proyecto arquitectónico</h3><span class="spacer"></span>${tierBadge(1)}</div>
+      <div class="formula">Clase ${proy.clase} · costo de obra ${fmt.money0(proy.costoObra)} = ${fmt.num(proy.enUma)} UMA (UMA 2026 ${fmt.money(UMA)}) → rango ${fmt.num(proy.rango[0])}–${proy.rango[1] ? fmt.num(proy.rango[1]) : 'en adelante'} → tasa ${(proy.tasa * 100).toFixed(2)} % → proyecto completo ${fmt.money(proy.completo)}</div>
+      <div class="table-wrap" style="box-shadow:none;margin-top:10px"><table class="data">
+        <thead><tr><th>Concepto</th><th class="num">%</th><th class="num">Arancel</th><th class="num">Tu precio</th></tr></thead>
+        <tbody>
+          ${proy.etapas.map((e) => row([td(escapeHtml(e.concepto)), td(`${e.pct} %${e.recargo ? ` +${e.recargo} %` : ''}`, 'num'), td(fmt.money(e.importe), 'num'), td(usd(e.importe), 'num')])).join('')}
+          ${proy.repResumen.map((e) => row([td(escapeHtml(e.concepto)), td('—', 'num'), td(fmt.money(e.importe), 'num'), td(usd(e.importe), 'num')])).join('')}
+          ${proy.otros.map((e) => row([td(escapeHtml(e.concepto)), td('—', 'num'), td(fmt.money(e.importe), 'num'), td(usd(e.importe), 'num')])).join('')}
+          <tr class="total"><td colspan="2">Subtotal proyecto</td><td class="num">${fmt.money(proy.total)}</td><td class="num">${usd(proy.total)}</td></tr>
+        </tbody></table></div>
+      ${proy.repeticion.length ? `<p class="dim" style="font-size:.8rem;margin:8px 0 0">Repetición (art. 20): ${proy.repeticion.slice(0, 5).map((r) => `${r.unidad}ª ${r.pct} %`).join(' · ')}${proy.repeticion.length > 5 ? ` · ${proy.repeticion.length - 4} unidades más al 5 %` : ''}. Costo por unidad del proyecto: ${fmt.money0(((proy.proyecto + proy.repTotal) * F) / proy.unidades)}.</p>` : ''}
+    </div>` : '';
+
+  const cal = c.cal;
+  $('#result').innerHTML = `
+    <div class="stack reveal">
+      <div class="res-head row" style="align-items:flex-end">
+        <div>
+          <div class="eyebrow">${escapeHtml(folio())} · ${fmt.date()}</div>
+          <h2 style="margin:0">${escapeHtml(v.obra || usosTxt)}</h2>
+          <div class="dim" style="font-size:.85rem">${escapeHtml(usosTxt)}${v.ubicacion ? ` · ${escapeHtml(v.ubicacion)}` : ''}</div>
+        </div>
+        <span class="spacer"></span>
+        <div class="row no-print">
+          <button class="btn btn-primary" id="btn-pdf" type="button">Propuesta PDF</button>
+          <button class="btn" id="btn-xlsx" type="button">Excel</button>
+        </div>
+      </div>
+
+      ${c.avisos.map((a) => banner(a.nivel, escapeHtml(a.texto))).join('')}
+
+      <div class="stats">
+        <div class="stat"><div class="label">Total con IVA</div><div class="value">${fmt.money0(totales.total)}</div><div class="sub">IVA ${IVA} %: ${fmt.money0(totales.iva)}</div></div>
+        <div class="stat"><div class="label">Tu precio (sin IVA)</div><div class="value">${fmt.money0(totales.subtotal)}</div><div class="sub">Arancel mínimo ${fmt.money0(c.honorariosArancel + (c.bit && dro ? c.bit.total : 0))}${precio.ajustePct ? ` · ${precio.ajustePct > 0 ? '+' : ''}${precio.ajustePct} %` : ''}</div></div>
+        ${dro ? `<div class="stat"><div class="label">DRO por m²</div><div class="value">${fmt.money0(arancel.porM2 * F)}</div><div class="sub">${fmt.num(c.m2)} m² · arancel ${fmt.money0(arancel.total)}</div></div>` : ''}
+        ${proy ? `<div class="stat"><div class="label">Proyecto / costo de obra</div><div class="value">${fmt.pct(((proy.proyecto * F) / proy.costoObra) * 100, 2)}</div><div class="sub">${fmt.money0(proy.proyecto * F)} · ${fmt.money0((proy.proyecto * F) / c.m2)}/m²</div></div>` : ''}
+      </div>
+
+      ${droCard}
+      ${proyCard}
+
+      <div class="card">
+        <div class="card-title"><h3 style="margin:0">Calendario de pagos sugerido</h3></div>
+        <div class="table-wrap" style="box-shadow:none"><table class="data">
+          <thead><tr><th>Momento</th><th>Concepto</th><th class="num">Importe sin IVA</th><th class="num">Con IVA</th></tr></thead>
+          <tbody>${cal.pagos.map((p) => row([td(escapeHtml(p.momento)), td(escapeHtml(p.concepto)), td(fmt.money(p.importe), 'num'), td(fmt.money(p.importe * (1 + IVA / 100)), 'num')])).join('')}
+            <tr class="grand"><td colspan="2">Total</td><td class="num">${fmt.money(cal.total)}</td><td class="num">${fmt.money(cal.total * (1 + IVA / 100))}</td></tr>
+          </tbody></table></div>
+      </div>
+
+      <div class="card no-print">
+        <div class="card-title"><h3 style="margin:0">Carta de presentación</h3><span class="spacer"></span><span class="badge badge-tier3">Opcional · Claude</span></div>
+        <p class="dim" style="font-size:.85rem;margin:0 0 10px">Claude redacta la carta para tu cliente con los datos de arriba. Los importes no los toca: salen de las fórmulas del Colegio. Puedes editarla antes de descargar el PDF.</p>
+        <textarea class="carta" id="carta" placeholder="Aquí aparecerá la carta (o escríbela tú).">${escapeHtml(carta)}</textarea>
+        <div class="row" style="margin-top:10px"><button class="btn" id="btn-carta" type="button">Redactar con Claude</button></div>
+      </div>
+
+      <div class="card">
+        <h3>Fuentes</h3>
+        <ul style="margin:0;padding-left:18px;font-size:.85rem">
+          <li>Arancel DRO y bitácoras: CAEQ / CICQ, formato FA-1 V.04-2026 ${tierBadge(1)}</li>
+          <li>Proyecto: Ley de Arancel de Arquitectos de Querétaro (P.O. 5-may-2006), art. 17–22, y calculadora del CAEQ ${tierBadge(1)}</li>
+          <li>Base UMA 2026 ${fmt.money(UMA)} en lugar de salario mínimo (desindexación, DOF 27-ene-2016) ${tierBadge(1)}</li>
+          <li>Clase de proyecto y tipo de bitácora asignados automáticamente por tipo de obra ${tierBadge(3)}</li>
+          <li><a href="${AR._meta.url}" target="_blank" rel="noopener">caeq.org/areceles</a></li>
+        </ul>
+        <p class="disclaimer">${escapeHtml(DISCLAIMER)}</p>
+      </div>
+    </div>`;
+
+  $('#btn-pdf').addEventListener('click', () => downloadPdf().catch((e) => { console.error(e); toast('No se pudo generar el PDF', 'error'); }));
+  $('#btn-xlsx').addEventListener('click', () => downloadExcel().catch((e) => { console.error(e); toast('No se pudo exportar a Excel', 'error'); }));
+  $('#btn-carta').addEventListener('click', () => redactarCarta().catch((e) => { console.error(e); }));
+  $('#carta').addEventListener('input', (e) => { carta = e.target.value; });
+}
+
+let folioId = null;
+function folio() {
+  if (folioId) return folioId;
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  folioId = `HON-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+  return folioId;
+}
+
+let raf;
+function onChange() {
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => {
+    const v = readForm();
+    try { localStorage.setItem(STORE, JSON.stringify(v)); } catch { /* private mode */ }
+    render(compute(v));
+  });
+}
+$('#form').addEventListener('input', onChange);
+$('#form').addEventListener('change', onChange);
+$('#form').addEventListener('submit', (e) => e.preventDefault());
+
+// ---------- Claude: carta ----------
+async function redactarCarta() {
+  const c = current;
+  if (!c) return;
+  if (!hasClaudeKey()) {
+    toast('Primero guarda tu API key de Anthropic');
+    if (!(await openSettings())) return;
+  }
+  const restore = busy($('#btn-carta'), 'Redactando…');
+  try {
+    const servicios = [c.dro && 'Director Responsable de Obra (DRO)', c.proy && 'proyecto arquitectónico'].filter(Boolean).join(' y ');
+    const { text } = await generateText({
+      system: 'Eres el despacho de arquitectura "mas + arq" en Querétaro. Escribes cartas de presentación de propuestas de honorarios: español de México, tono profesional, cálido y directo, sin exagerar. Máximo 180 palabras, 3 párrafos, sin encabezado, sin firma, sin viñetas, sin Markdown. No menciones importes ni porcentajes (van en las tablas). Menciona que los honorarios se calcularon con el arancel del Colegio de Arquitectos del Estado de Querétaro.',
+      prompt: `Cliente: ${c.v.cliente || 'el cliente'}\nObra: ${c.v.obra || 'la obra'}\nUbicación: ${c.v.ubicacion || 'Querétaro'}\nUsos y superficie: ${c.usos.map((u) => `${tipoPorId(AR, u.tipoId).nombre} ${u.m2} m²`).join(', ')}\nServicios: ${servicios}\n${c.proy ? `Etapas de proyecto: ${c.proy.etapas.map((e) => e.concepto).join('; ')}${c.proy.unidades > 1 ? `; repetición en ${c.proy.unidades} unidades` : ''}` : ''}\n${c.dro ? `Alcance DRO: ${c.dro.lineas.map((l) => l.concepto).join('; ')}` : ''}\nRedacta la carta.`,
+      effort: 'low',
+      maxTokens: 1500,
+    });
+    carta = text.trim();
+    $('#carta').value = carta;
+    toast('Carta lista. Revísala antes de enviar.', 'ok');
+  } catch (err) {
+    toast(err instanceof AECError ? err.message : 'No se pudo redactar la carta.', 'error');
+  } finally {
+    restore();
+  }
+}
+
+// ---------- exports ----------
+const ALCANCE_DRO = {
+  responsiva: 'Responsiva como Director Responsable de Obra ante la autoridad municipal y firma de planos y solicitud de licencia.',
+  gestoria: 'Gestoría del trámite de licencia de construcción en Ventanilla Única.',
+  visitas: 'Visitas periódicas de supervisión a la obra y anotaciones en bitácora.',
+  terminacion: 'Aviso de terminación de obra.',
+};
+
+async function downloadPdf() {
+  const c = current;
+  const F = c.factor;
+  const pdf = await createPdf({ title: 'Propuesta de honorarios', subtitle: c.v.obra || 'Servicios profesionales de arquitectura', docId: folio(), disclaimer: DISCLAIMER });
+  pdf.keyValues([
+    ['Cliente', c.v.cliente || '—'], ['Fecha', fmt.date()],
+    ['Obra', c.v.obra || '—'], ['Ubicación', c.v.ubicacion || 'Querétaro'],
+    ['Superficie', `${fmt.num(c.m2)} m²`], ['Uso', c.usos.map((u) => tipoPorId(AR, u.tipoId).nombre).join(' + ')],
+  ]);
+  if (carta.trim()) { pdf.space(2); pdf.paragraph(carta.trim()); }
+
+  pdf.heading('Resumen');
+  const resumen = [];
+  if (c.dro) resumen.push(['Director Responsable de Obra (incluye bitácora)', fmt.money(c.dro.subtotal * F - (c.bit ? c.bit.total * (F - 1) : 0))]);
+  if (c.proy) resumen.push(['Proyecto arquitectónico y servicios', fmt.money(c.proy.total * F)]);
+  resumen.push(['Subtotal', fmt.money(c.totales.subtotal)], [`IVA ${IVA} %`, fmt.money(c.totales.iva)], ['Total', fmt.money(c.totales.total)]);
+  pdf.table({ theme: 'plain', body: resumen, columnStyles: { 0: { cellWidth: 120 }, 1: { halign: 'right', fontStyle: 'bold' } }, styles: { fontSize: 9.5 } });
+
+  if (c.dro) {
+    pdf.heading('Director Responsable de Obra');
+    pdf.table({
+      head: [['Concepto', 'Importe']],
+      body: c.dro.lineas.map((l) => [l.concepto, fmt.money(l.clave === 'bitacora' ? l.importe : l.importe * F)]),
+      columnStyles: { 1: { halign: 'right', cellWidth: 40 } },
+    });
+    pdf.bullets(c.dro.lineas.filter((l) => ALCANCE_DRO[l.clave]).map((l) => ALCANCE_DRO[l.clave]), { size: 8.5 });
+    pdf.paragraph('No incluye: ' + AR.dro.notas.slice(1).map((n) => n.replace(/\.$/, '').toLowerCase()).join('; ') + '.', { size: 8, color: [107, 107, 107] });
+  }
+  if (c.proy) {
+    const p = c.proy;
+    pdf.heading('Proyecto arquitectónico');
+    pdf.table({
+      head: [['Concepto', 'Importe']],
+      body: [...p.etapas, ...p.repResumen, ...p.otros].map((e) => [e.concepto, fmt.money(e.importe * F)]),
+      columnStyles: { 1: { halign: 'right', cellWidth: 40 } },
+    });
+    pdf.paragraph(`Base: costo estimado de obra ${fmt.money0(p.costoObra)} (${fmt.num(c.m2)} m² × ${fmt.money0(c.costoM2)}/m²), clase ${p.clase} del arancel. Los cambios solicitados por el cliente, perspectivas, maquetas y asesorías de especialistas se cotizan aparte (art. 21).`, { size: 8, color: [107, 107, 107] });
+  }
+  pdf.heading('Forma de pago');
+  pdf.table({
+    head: [['Momento', 'Concepto', 'Importe sin IVA']],
+    body: c.cal.pagos.map((x) => [x.momento, x.concepto, fmt.money(x.importe)]),
+    foot: [[{ content: 'Total sin IVA', colSpan: 2 }, fmt.money(c.cal.total)]],
+    columnStyles: { 2: { halign: 'right', cellWidth: 36 } },
+  });
+  pdf.paragraph(`Honorarios calculados con el arancel mínimo vigente del Colegio de Arquitectos del Estado de Querétaro (CAEQ/CICQ 2026) y la Ley de Arancel de Arquitectos del Estado (UMA 2026 ${fmt.money(UMA)}). Precios en pesos mexicanos más IVA. Vigencia de la propuesta: 30 días.`, { size: 8 });
+  pdf.signatures([c.v.cliente || 'Cliente', 'mas + arq']);
+  pdf.save(`${slug(`honorarios-${c.v.obra || c.v.cliente || 'propuesta'}`)}.pdf`);
+}
+
+async function downloadExcel() {
+  const c = current;
+  const F = c.factor;
+  const rows = [['Servicio', 'Concepto', '%', 'Arancel (MXN)', 'Tu precio (MXN)']];
+  if (c.dro) {
+    for (const l of c.dro.lineas) rows.push(['DRO', l.concepto, l.pct ?? '', l.importe, l.clave === 'bitacora' ? l.importe : l.importe * F]);
+  }
+  if (c.proy) {
+    for (const e of c.proy.etapas) rows.push(['Proyecto', e.concepto, e.pct + (e.recargo ? ` +${e.recargo}` : ''), e.importe, e.importe * F]);
+    for (const e of [...c.proy.repResumen, ...c.proy.otros]) rows.push(['Proyecto', e.concepto, '', e.importe, e.importe * F]);
+  }
+  rows.push([], ['', 'Subtotal', '', '', c.totales.subtotal], ['', `IVA ${IVA} %`, '', '', c.totales.iva], ['', 'Total', '', '', c.totales.total]);
+  const dro = c.arancel.detalle.map((l) => [l.tipo, l.alfa, l.m2, l.importe, l.horasSupervision, l.parametrico]);
+  const info = [
+    ['Folio', folio()], ['Fecha', fmt.date()], ['Cliente', c.v.cliente], ['Obra', c.v.obra], ['Ubicación', c.v.ubicacion],
+    ['Superficie (m²)', c.m2], ['Ajuste sobre arancel (%)', c.precio.ajustePct], ['UMA 2026', UMA], ['CH DRO', c.arancel.ch],
+    ...(c.proy ? [['Clase de proyecto', c.proy.clase], ['Costo de obra', c.proy.costoObra], ['Costo de obra en UMA', c.proy.enUma], ['Tasa', c.proy.tasa]] : []),
+    [], ['Fuente', AR._meta.fuente], ['Aviso', DISCLAIMER],
+  ];
+  await exportExcel(`${slug(`honorarios-${c.v.obra || 'propuesta'}`)}.xlsx`, [
+    { name: 'Honorarios', rows, cols: [12, 70, 10, 16, 16] },
+    { name: 'Arancel DRO', rows: [['Uso', 'α', 'm²', 'Arancel', 'Horas supervisión', 'Paramétrico obra'], ...dro], cols: [44, 8, 10, 14, 16, 18] },
+    { name: 'Pagos', rows: [['Momento', 'Concepto', 'Importe sin IVA'], ...c.cal.pagos.map((p) => [p.momento, p.concepto, p.importe])], cols: [40, 50, 18] },
+    { name: 'Datos y fuentes', rows: info, cols: [30, 100] },
+  ]);
+}
+
+// ---------- start ----------
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch { /* ignore */ }
+fillForm({ ...defaults(), ...(saved || {}) });
+render(compute(readForm()));
+</script>
+</body>
+</html>

@@ -25,12 +25,19 @@
   table.data.resumen .bar-cell { width: 34%; min-width: 90px; }
   table.data.resumen .bar { display: block; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--gold-deep), var(--gold)); }
   @media print { table.data.resumen .bar { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+  .modo-tabs a { font-size: .92rem; font-weight: 600; color: var(--text-dim); text-decoration: none; border-bottom: 2px solid transparent; padding: 10px 14px; white-space: nowrap; }
+  .modo-tabs a:hover { color: var(--paper); }
+  .modo-tabs a[aria-current=page] { color: var(--gold-bright); border-bottom-color: var(--gold); }
 </style>
 </head>
 <body>
 <div id="header"></div>
 
 <main class="container page stack">
+  <nav class="tabs modo-tabs no-print" aria-label="Tipo de presupuesto">
+    <a href="./" aria-current="page">Obra</a>
+    <a href="honorarios.html">Honorarios DRO y proyecto</a>
+  </nav>
   <section id="presets" aria-label="Ejemplos precargados"></section>
   <div id="top-banners" class="stack"></div>
 

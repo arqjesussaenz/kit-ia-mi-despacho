@@ -180,3 +180,24 @@ verified unit price for each partida (painting, carpentry, installations…). So
 These weights are **Tier 3**. They are shown as "P.U. paramétrico" in the table and
 the PDF. They are **not** market unit prices. Replacing them with a licensed price book
 (BIMSA/Neodata/OPUS) is the path to Tier 2 partida prices.
+
+## aranceles_caeq_2026.json — Tier 1 (clases automáticas: Tier 3)
+
+Usado por `shared/js/honorarios.js` y `tools/01-presupuestador/honorarios.html`.
+Probado en `shared/js/honorarios.test.mjs` contra los ejemplos de los Excel del Colegio.
+
+- **DRO y bitácora:** CAEQ / CICQ, *Aranceles mínimos profesionales para DRO*, formato
+  FA-1 V.04-2026 (`ARANCELES-DRO-CICQ-CAEQ-BITACORA-29012026.xlsx`, https://caeq.org/areceles/).
+  Fórmula `CH × α × A_i × A_total^(−0.3)`, CH = 990 desde el 1-feb-2026, 99 factores α,
+  desglose 60/10/20/10 %, tabulador de bitácora 2026 (más IVA). Se cargaron tal cual desde el Excel.
+- **Proyecto:** Ley que fija el Arancel para el Cobro de Honorarios Profesionales de los
+  Arquitectos en el Estado de Querétaro (P.O. 5-may-2006), art. 17–22, y la calculadora
+  `CALCULO-ARANCEL-PROYECTO.xls` del CAEQ (tasas por clase A–E, etapas, recargo por etapa
+  aislada, repetición 40/30/20/10/5 %, conjunto 10 %, dirección 6–9 %, administración 4–6 %).
+  La clase B reparte las etapas 45/33/12/10 %; las demás clases, 50/33/12/5 %.
+- **UMA en lugar de salario mínimo:** la ley de 2006 usa salarios mínimos. Por la
+  desindexación (DOF 27-ene-2016) se usa la UMA 2026 de `uma_salarios.json`, igual que el
+  formato DRO 2026 del CAEQ. Decisión del despacho (dic-2026).
+- **Tier 3:** la asignación de cada tipo de obra a una clase de proyecto y a un tipo de
+  bitácora es adaptación del kit. El usuario la puede cambiar en pantalla.
+- **Revisión:** cada año, cuando el CAEQ publique el nuevo formato DRO (CH, bitácora).
